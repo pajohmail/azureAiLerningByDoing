@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Azure AI Vision Demo — AI-900 Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <span class="badge">AI-900 Portfolio</span>
+      <h1>Azure Computer Vision</h1>
+      <p class="subtitle">Upload an image to analyze it with Azure AI Services</p>
+    </div>
+  </header>
+
+  <main>
+    <!-- Upload section -->
+    <section class="upload-section" aria-label="Image upload">
+      <div
+        id="drop-zone"
+        class="drop-zone"
+        role="button"
+        tabindex="0"
+        aria-label="Drop image here or click to select"
+      >
+        <div class="drop-zone__icon" aria-hidden="true">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+        </div>
+        <p class="drop-zone__text">Drop image here</p>
+        <p class="drop-zone__hint">or click to browse — JPEG, PNG, WEBP up to 10 MB</p>
+        <input
+          type="file"
+          id="file-input"
+          accept="image/jpeg,image/png,image/gif,image/bmp,image/webp"
+          aria-hidden="true"
+          tabindex="-1"
+        />
+      </div>
+
+      <div id="preview-container" class="preview-container hidden" aria-label="Image preview">
+        <div class="preview-wrapper">
+          <img id="preview-image" src="" alt="Uploaded image preview" />
+          <canvas id="bbox-canvas" aria-hidden="true"></canvas>
+        </div>
+        <button id="clear-btn" class="btn btn--secondary" type="button">
+          Clear &amp; upload new
+        </button>
+      </div>
+    </section>
+
+    <!-- Loading state -->
+    <div id="loading" class="loading hidden" role="status" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Analyzing with Azure AI Vision…</p>
+    </div>
+
+    <!-- Error state -->
+    <div id="error-banner" class="error-banner hidden" role="alert" aria-live="assertive">
+      <strong>Error:</strong> <span id="error-message"></span>
+    </div>
+
+    <!-- Results section -->
+    <section id="results" class="results hidden" aria-label="Analysis results">
+      <div id="content-warning" class="content-warning hidden" role="alert">
+        <strong>Content warning:</strong> This image may contain sensitive content.
+      </div>
+
+      <div class="results-grid">
+        <div class="card" id="caption-card">
+          <h2 class="card__title">Description</h2>
+          <div id="caption-content"></div>
+        </div>
+
+        <div class="card" id="tags-card">
+          <h2 class="card__title">Tags</h2>
+          <div id="tags-content"></div>
+        </div>
+
+        <div class="card" id="objects-card">
+          <h2 class="card__title">Detected Objects</h2>
+          <div id="objects-content"></div>
+        </div>
+
+        <div class="card" id="ocr-card">
+          <h2 class="card__title">Text (OCR)</h2>
+          <div id="ocr-content"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built with <a href="https://azure.microsoft.com/en-us/products/ai-services/ai-vision" target="_blank" rel="noopener">Azure Computer Vision v3.2</a> · AI-900 study project by P-A Andersson</p>
+  </footer>
+
+  <script type="module" src="components/results.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
